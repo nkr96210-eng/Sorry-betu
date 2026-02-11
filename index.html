@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sorry Betu ❤️</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+    h1 {
+      margin-top: 100px;
+      color: #fff;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 20px;
+    }
+    #yesBtn {
+      background-color: #28a745;
+      color: white;
+    }
+    #noBtn {
+      background-color: #dc3545;
+      color: white;
+      position: absolute;
+    }
+    #message {
+      font-size: 20px;
+      color: white;
+      margin-top: 30px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Betu (Tumhara Bubu) 💖</h1>
+<h2>Mujhe maaf kar do na 🥺</h2>
+
+<button id="yesBtn" onclick="yesClick()">Yes 💕</button>
+<button id="noBtn" onclick="noClick()">No 😜</button>
+
+<div id="message"></div>
+
+<script>
+  let noCount = 0;
+
+  function yesClick() {
+    document.getElementById("message").innerHTML =
+      "Sorry meri betu 😔❤️<br><br>" +
+      "Tum meri life ka sabse important part ho 💕<br>" +
+      "Sach me dobara aisa nahi hoga 🥺💖";
+  }
+
+  function noClick() {
+    const messages = [
+      "Sach me gussa ho kya? 🥺",
+      "Itna bhi kya narazgi meri betu 😔",
+      "Ek chance aur de do na 💕",
+      "Main sudhar jaunga pakka 😢",
+      "Please na... Yes click kar do ❤️"
+    ];
+
+    document.getElementById("message").innerHTML = messages[noCount];
+
+    noCount++;
+    if (noCount >= messages.length) {
+      noCount = messages.length - 1;
+    }
+
+    moveButton();
+  }
+
+  function moveButton() {
+    var button = document.getElementById("noBtn");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 100);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+  }
+</script>
+
+</body>
+</html>
